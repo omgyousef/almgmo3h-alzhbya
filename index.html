@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معهد المجموعة الذهبية</title>
+    <style>
+        :root {
+            --primary-color: #1a4d6c;
+            --bg-color: #f8fafc;
+            --text-color: #334155;
+            --card-first: #3b82f6;   
+            --card-second: #10b981;  
+            --card-third: #f59e0b;   
+            --card-fourth: #ef4444;  
+            --card-fifth: #8b5cf6;   
+            --card-sixth: #ec4899;   
+            --card-news: #14b8a6;    
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            text-align: center;
+        }
+
+        header {
+            background-color: #ffffff;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-bottom: 3px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 { 
+            color: var(--primary-color); 
+            margin: 0; 
+            font-size: 24px; 
+            font-weight: 700;
+        }
+
+        /* زر دخول المدرس في الهيدر */
+        .admin-login-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .container { 
+            max-width: 1000px; 
+            margin: 40px auto; 
+            padding: 0 20px; 
+        }
+
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; 
+        }
+
+        .card {
+            border-radius: 14px; 
+            color: white; 
+            padding: 35px 20px; 
+            text-align: center;
+            cursor: pointer; 
+            transition: transform 0.2s, box-shadow 0.2s; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h3 { margin: 0; font-size: 22px; }
+
+        .page { 
+            display: none; 
+            background: white; 
+            padding: 35px; 
+            border-radius: 16px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            text-align: right;
+        }
+
+        .page.active { display: block; }
+
+        .btn { 
+            background: #f1f5f9; 
+            color: #475569;
+            border: none; 
+            padding: 10px 20px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            margin-bottom: 25px; 
+        }
+
+        .page-title {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 24px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        th, td { padding: 14px 18px; text-align: right; }
+
+        th {
+            background-color: #ecfdf5; 
+            color: #065f46;
+            font-weight: 600;
+            font-size: 16px;
+            border-bottom: 2px solid #a7f3d0;
+        }
+
+        td { border-bottom: 1px solid #f1f5f9; font-size: 15px; color: #475569; }
+
+        tr:last-child td { border-bottom: none; }
+
+        tr:nth-child(even) { background-color: #f8fafc; }.badge-chemistry {
+            background-color: #fff7ed;
+            color: #c2410c;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        /* حقول الإدخال عند التعديل */
+        .edit-input {
+            width: 90%;
+            padding: 6px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        /* لوحة إشعار وضع التعديل للمدرس */
+        .edit-mode-banner {
+            display: none;
+            background-color: #fef3c7;
+            border: 1px solid #fcd34d;
+            color: #92400e;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .news-box {
+            background-color: #f8fafc;
+            border-right: 4px solid var(--card-news);
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+        }
+        .news-box h4 { margin: 0 0 5px 0; color: #1e293b; }
+        .news-box p { margin: 0; color: #64748b; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>معهد المجموعة الذهبية</h1>
+        <button class="admin-login-btn" onclick="chkCode()">🔐 دخول المدرس</button>
+    </header>
+
+    <div class="container">
+        
+        <div id="editBanner" class="edit-mode-banner">
+            ⚠️ أنت الآن في وضع تعديل البيانات (مدرس الكيمياء). يمكنك تغيير خانات الكيمياء مباشرة من الجدول ثم الضغط على زر حفظ بالأسفل.
+        </div>
+
+        <div id="home-page" class="page active" style="background: transparent; box-shadow: none; text-align: center;">
+            <h2 style="color: #1e293b;">مرحباً بكم في المعهد</h2>
+            <p style="color: #64748b;">اختر المرحلة الدراسية للاطلاع على جداول المواد والتنويهات الحية</p>
+            <br>
+            <div class="grid">
+                <div class="card" style="background-color: var(--card-first);"><h3>أول متوسط</h3></div>
+                <div class="card" style="background-color: var(--card-second);"><h3>ثاني متوسط</h3></div>
+                <div class="card" style="background-color: var(--card-third);" onclick="showPage('grade3-page')"><h3>ثالث متوسط</h3></div>
+                <div class="card" style="background-color: var(--card-fourth);"><h3>رابع اعدادي</h3></div>
+                <div class="card" style="background-color: var(--card-fifth);"><h3>خامس اعدادي</h3></div>
+                <div class="card" style="background-color: var(--card-sixth);"><h3>سادس اعدادي</h3></div>
+                <div class="card" style="background-color: var(--card-news);" onclick="showPage('news-page')"><h3>أخبار المعهد 📢</h3></div>
+            </div>
+        </div>
+
+        <div id="grade3-page" class="page">
+            <button class="btn" onclick="showPage('home-page')">⬅ عودة للرئيسية</button>
+            <h2 class="page-title">📅 جدول مواد الصف الثالث المتوسط</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>المادة</th>
+                        <th>وقت المحاضرة</th>
+                        <th>الدرس القادم</th>
+                        <th>الملاحظات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge-chemistry">الكيمياء</span></td>
+                        <td id="chem-time">الساعة 4:30 عصراً</td>
+                        <td id="chem-lesson">الفصل الرابع (المحاليل)</td>
+                        <td id="chem-notes">يرجى جلب دفتر الواجبات للمراجعة</td>
+                    </tr>
+                    <tr>
+                        <td><b>الفيزياء</b></td>
+                        <td>لم يحدد بعد</td>
+                        <td>-</td>
+                        <td>سيتوفر الجدول قريباً</td></tr>
+                    <tr>
+                        <td><b>الرياضيات</b></td>
+                        <td>لم يحدد بعد</td>
+                        <td>-</td>
+                        <td>سيتوفر الجدول قريباً</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <button id="saveBtn" class="btn" style="display: none; background-color: #10b981; color: white; margin-top: 20px;" onclick="saveChanges()">💾 حفظ التعديلات</button>
+        </div>
+
+        <div id="news-page" class="page">
+            <button class="btn" onclick="showPage('home-page')">⬅ عودة للرئيسية</button>
+            <h2 class="page-title">📢 أخبار وتنويهات المعهد العامة</h2>
+            <div class="news-box">
+                <h4>ترحيب بالطلبة الجدد</h4>
+                <p>أهلاً وسهلاً بجميع الطلاب في معهد المجموعة الذهبية التعليمية.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // الرمز السري لمدرس الكيمياء هو: chem123
+        var isTeacher = false;
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // دالة التحقق من الرمز السري للمدرس
+        function chkCode() {
+            var code = prompt("الرجاء إدخال الرمز السري الخاص بمدرس الكيمياء للتمكن من التعديل:");
+            if (code === "chem123") {
+                isTeacher = true;
+                document.getElementById('editBanner').style.display = 'block';
+                document.getElementById('saveBtn').style.display = 'inline-block';
+                
+                // تحويل نصوص خلايا الكيمياء إلى خانات كتابة (Inputs) لتعديلها بسهولة
+                var t = document.getElementById('chem-time');
+                var l = document.getElementById('chem-lesson');
+                var n = document.getElementById('chem-notes');
+
+                t.innerHTML = '<input type="text" id="in-time" class="edit-input" value="' + t.innerText + '">';
+                l.innerHTML = '<input type="text" id="in-lesson" class="edit-input" value="' + l.innerText + '">';
+                n.innerHTML = '<input type="text" id="in-notes" class="edit-input" value="' + n.innerText + '">';
+                
+                showPage('grade3-page'); // توجيهه مباشرة لجدول مرحلته
+                alert("تم تفعيل وضع التعديل بنجاح! يمكنك الآن تغيير الخانات.");
+            } else {
+                alert("الرمز السري غير صحيح! لا تملك صلاحية تعديل الجدول.");
+            }
+        }
+
+        // دالة حفظ التعديلات وإعادتها كنصوص ثابتة يراها الطالب
+        function saveChanges() {
+            if(!isTeacher) return;
+
+            var newValTime = document.getElementById('in-time').value;
+            var newValLesson = document.getElementById('in-lesson').value;
+            var newValNotes = document.getElementById('in-notes').value;
+
+            document.getElementById('chem-time').innerText = newValTime;
+            document.getElementById('chem-lesson').innerText = newValLesson;
+            document.getElementById('chem-notes').innerText = newValNotes;
+
+            // إخفاء أزرار وبنرات التعديل والعودة للوضع الطبيعي للطلاب
+            document.getElementById('editBanner').style.display = 'none';
+            document.getElementById('saveBtn').style.display = 'none';
+            isTeacher = false;
+
+            alert("تم حفظ التعديلات بنجاح وستظهر للطلاب فوراً!");
+        }
+    </script>
+</body>
+</html>
